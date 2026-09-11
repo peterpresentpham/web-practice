@@ -4,7 +4,7 @@
   "version": "3.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host --port 3001",
+    "dev": "vite --host --port 3000",
     "build": "vite build",
     "eslint": "eslint --config ./eslint.config.js --cache",
     "preview": "vite preview",
@@ -34,8 +34,7 @@
     "@tsparticles/react": "^3.0.0",
     "@tsparticles/slim": "^3.8.1",
     "antd": "^5.21.3",
-    "axios": "^1.10.0",
-    "boids": "^2.0.0",
+    "axios": "^1.20.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "d3": "^7.9.0",
@@ -104,11 +103,15 @@
     "tailwindcss": "4.1.16",
     "typescript": "5.5.3",
     "typescript-eslint": "^8.46.2",
-    "vite": "^7.2.6"
+    "vite": "^7.3.5"
   },
   "commitlint": {
     "extends": [
       "@commitlint/config-conventional"
     ]
+  },
+  "resolutions": {
+    "lodash": "^4.18.0",
+    "venn.js/fmin": "0.0.4"
   }
 }
