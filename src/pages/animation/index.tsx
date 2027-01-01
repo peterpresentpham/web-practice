@@ -137,7 +137,7 @@ export default function Animation() {
       <Button
         variant="contained"
         sx={{ width: '5rem' }}
-        onClick={() => navigate(`${ROUTE.ANIMATION}-3d`)}
+        onClick={() => navigate(ROUTE.ANIMATION_3D)}
       >
         3D
       </Button>

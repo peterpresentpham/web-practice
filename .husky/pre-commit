@@ -1,2 +1,3 @@
-bun run build
-bunx eslint --config ./eslint.commit.js --cache
+npm run typecheck
+npm run build
+npx eslint --config ./eslint.commit.js --cache

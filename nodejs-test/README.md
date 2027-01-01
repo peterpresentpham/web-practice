@@ -1,15 +1,9 @@
 # nodejs-test
 
-To install dependencies:
+Small scripts, run directly by Node.
 
 ```bash
-bun install
+npm install
+npm run mobx
+npm run observable
 ```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.1.12. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.

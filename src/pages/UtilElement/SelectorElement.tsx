@@ -4,13 +4,13 @@ import CssBreadcrumbs from 'src/components/Breadcrumb/CssBreadcrumbs';
 import CssSelector, { CssSelectItem } from 'src/components/Selector/CssSelector';
 import MultipleSelector from 'src/components/Selector/MultipleSelector';
 import { ROUTE } from 'src/configs/layout';
-import { CHAINS } from 'src/configs/network-config';
 import { usePagination } from 'src/hooks/use-pagination';
 import useLocalTranslate from 'src/hooks/useLocalTranslate';
 
-interface ExtendItem extends CssSelectItem {
-  chainId: string;
-}
+const NETWORKS = [
+  { id: '56', name: 'BSC', isMainnet: true },
+  { id: '97', name: 'BSC', isMainnet: false },
+];
 
 export default function MultipleSelectorElement() {
   const { t } = useLocalTranslate();
@@ -27,15 +27,12 @@ export default function MultipleSelectorElement() {
     jump(page);
   }
 
-  const NetworkList = Object.entries(CHAINS).map((element, _) => ({
-    id: element[0].toString(),
-    chainId: element[0],
-    label: element[1].isMainnet
-      ? `${t('mainnet', { network: element[1].name })}`
-      : `${t('testnet', { network: element[1].name })}`,
+  const NetworkList = NETWORKS.map(({ id, name, isMainnet }) => ({
+    id,
+    label: t(isMainnet ? 'mainnet' : 'testnet', { network: name }),
   }));
   const [network, setNetwork] = useState(NetworkList[0]);
-  function onChooseItem(_: React.MouseEvent<HTMLLIElement, MouseEvent>, item: ExtendItem) {
+  function onChooseItem(_: React.MouseEvent<HTMLLIElement, MouseEvent>, item: CssSelectItem) {
     setNetwork(item);
   }
 
@@ -64,7 +61,7 @@ export default function MultipleSelectorElement() {
       </Box>
       <Box mt={2}>
         <Typography sx={{ marginBottom: 1 }}>{t('cssSelector')}</Typography>
-        <CssSelector<ExtendItem>
+        <CssSelector<CssSelectItem>
           items={NetworkList}
           value={network.label}
           events={{ onChooseItem: onChooseItem }}

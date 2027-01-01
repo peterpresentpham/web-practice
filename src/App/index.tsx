@@ -9,6 +9,7 @@ import PositionPreservesState from 'src/pages/academy/position-preserves-state';
 import ReactCore from 'src/pages/academy/ReactCore';
 import TransitionDelay from 'src/pages/academy/transition-delay';
 import Animation from 'src/pages/animation';
+import Animation3d from 'src/pages/animation-3d';
 import BouncePage from 'src/pages/animation/bounce-page';
 import CirclePage from 'src/pages/animation/circle-page';
 import ClockPage from 'src/pages/animation/clock-page';
@@ -31,7 +32,6 @@ import GlowingCard from 'src/pages/UtilElement/GlowingCard';
 import SelectorElement from 'src/pages/UtilElement/SelectorElement';
 import ZustandPage from 'src/pages/zustand-page';
 import '../styles/animation.css';
-import '../styles/ant.style.css';
 import '../styles/colorful-box.style.css';
 import ProviderApp from './ProviderApp';
 
@@ -44,6 +44,11 @@ export default function App() {
         { path: ':page', element: <Animation /> },
         { path: '', element: <Navigate to={`${ROUTE.ANIMATION}/1`} /> },
       ],
+    },
+    {
+      path: ROUTE.ANIMATION_3D,
+      element: <ProviderApp />,
+      children: [{ path: '', element: <Animation3d /> }],
     },
     {
       path: `${ROUTE.ANIMATION}-circle/:page`,

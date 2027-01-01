@@ -22,3 +22,5 @@ yarn-error.log
 CNAME
 /resources
 /.next
+package-lock.json
+test-reports

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { CloseOutlined, MenuOutlined, Settings } from '@mui/icons-material';
 import { useState } from 'react';
 import { Menu, MenuItem } from 'src/components/aceternity/navbar-menu';
@@ -44,7 +45,7 @@ export default function Header() {
                     const Icon = subItem.icon;
 
                     return (
-                      <a key={subItem.id} href={subItem.link}>
+                      <Link key={subItem.id} to={subItem.link}>
                         <div className="rounded-4 hover:bg-popover mb-4 flex cursor-pointer items-center gap-2 p-2">
                           <div className="flex items-center justify-center rounded-xl border border-[#e5e7eb] px-2 py-2">
                             <Icon style={{ width: '30px', height: '30px' }} />
@@ -56,7 +57,7 @@ export default function Header() {
                             <p className="text-[12px] leading-[18px]">{t(subItem.description)}</p>
                           </div>
                         </div>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>

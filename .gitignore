@@ -30,3 +30,6 @@ tsconfig.node.tsbuildinfo
 public/circom
 src/services/verification_key.json
 src/pages/fishes/config.ts
+
+# tests
+test-reports

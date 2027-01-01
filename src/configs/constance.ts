@@ -1,27 +1,9 @@
-import BSC from 'src/assets/images/BSC.svg';
 import { DataItem } from 'src/global';
 
 export const LS = {
   THEME: 'theme',
   LANGUAGE: 'la',
-  CONNECTOR: 'connector',
-  CHAIN_ID: 'chain_id',
-  ACCESS_TOKEN: 'accessToken',
-  TOKEN_EXPIRE: 'tokenExpire',
 };
-
-export const WALLET_LS = {
-  SEED: 'seed',
-  PASSWORD: 'password',
-  STATUS: 'status',
-  CHAIN_ID: 'wallet_chain_id',
-  TOKEN: 'wallet_token',
-};
-
-export const ChainConfig = [
-  { chainId: 56, image: BSC, name: 'BSC Mainnet' },
-  { chainId: 97, image: BSC, name: 'BSC Testnet' },
-];
 
 export const languageConfig = {
   en: { id: 'en', label: 'english' },
@@ -44,8 +26,6 @@ export const color7 = '#46faf2';
 export const color8 = '#7700ff';
 
 export const COLOR_ARRAY = [color1, color2, color3, color4, color5, color6, color7, color8];
-
-export const STORAGE_BASE_URL = 'http://localhost:9090';
 
 export const CARD_WIDTH = 280;
 export const CARD_GAP = 32;

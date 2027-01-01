@@ -2,7 +2,6 @@ import {
   Animation,
   BarChart,
   BlenderOutlined,
-  EnhancedEncryptionOutlined,
   LocalFireDepartmentOutlined,
   School,
   Storefront,
@@ -13,11 +12,12 @@ import { AppReferenceId, AppReferenceType } from 'src/global';
 
 export const ROUTE = {
   ANIMATION: '/animation',
+  ANIMATION_3D: '/animation-3d',
   ANT_DESIGN: '/ant-design',
   SHADCN_UI: '/shadcn-ui',
   CHART: '/charts',
   ECHART: '/charts/e-chart',
-  BUBBLE_CHART: '/chart/bubble',
+  BUBBLE_CHART: '/charts/bubble',
   UTILS: '/utils',
   UTIL_DATE_PICKER: '/utils/date-picker',
   UTIL_SELECTOR: '/utils/selector',
@@ -25,8 +25,6 @@ export const ROUTE = {
   UTIL_COLORFUL_BOX: '/utils/colorful-box',
   UTIL_GLOWING_CARD: '/utils/glowing-card',
   CONFIG: '/config',
-  HASH_FUNCTION: '/hash-function',
-  CIRCOM: '/circom',
   ACADEMY: '/academy',
   MOBX: '/mobx',
   ZUSTAND: '/zustand',
@@ -86,27 +84,6 @@ const Chart: AppReferenceType = {
   ],
 };
 
-const Encryption: AppReferenceType = {
-  id: 'encryption',
-  title: 'encryption',
-  items: [
-    {
-      id: 'circom',
-      title: 'Circom',
-      link: ROUTE.CIRCOM,
-      description: '',
-      icon: EnhancedEncryptionOutlined,
-    },
-    {
-      id: 'hashFunction',
-      title: 'hashFunction',
-      link: ROUTE.HASH_FUNCTION,
-      description: '',
-      icon: BlenderOutlined,
-    },
-  ],
-};
-
 const Academy: AppReferenceType = {
   id: 'academy',
   title: 'academy',
@@ -126,7 +103,6 @@ const Academy: AppReferenceType = {
 export const AppReferenceConfig: { [key in AppReferenceId]: AppReferenceType } = {
   component: Component,
   chart: Chart,
-  encryption: Encryption,
   academy: Academy,
 };
 
@@ -141,6 +117,10 @@ export const AcademyConfig: Array<{ title: string; link: string }> = [
   {
     title: 'academy-item.position-preserve',
     link: `${ROUTE.ACADEMY}/position-preserve`,
+  },
+  {
+    title: 'academy-item.flex-layout',
+    link: `${ROUTE.ACADEMY}/flex-layout`,
   },
   {
     title: 'academy-item.react-core',

@@ -1,5 +1,5 @@
 import { SvgIconComponent } from '@mui/icons-material';
-import { ButtonHTMLAttributes, ComponentProps, DetailedHTMLProps } from 'react';
+import { ComponentProps } from 'react';
 import { SvgComponent } from './components/Icons';
 
 export type DivProps = ComponentProps<'div'>;
@@ -7,23 +7,8 @@ export type StringListType<T = unknown> = { [key: string]: T };
 
 export type ButtonColorfulType = 'purple' | 'gray' | 'orange';
 export type AppFetchStatus = 'initial' | 'execute' | 'pending' | 'success' | 'fail';
-export type HexType = 'normal' | 'hex';
 export type LanguageType = 'en' | 'vi';
 export type ThemeMode = 'dark' | 'light';
-export type ConnectorType = 'metamask' | 'coinbase';
-export type ButtonHtmlProps = DetailedHTMLProps<
-  ButtonHTMLAttributes<HTMLButtonElement>,
-  HTMLButtonElement
->;
-
-export interface TimeType {
-  days: string;
-  hours: string;
-  minutes: string;
-  seconds: string;
-}
-
-export type JubProofType = { A: bigint[]; R8: bigint[]; S: bigint[]; msg: bigint[] };
 
 export interface AnimationComponentProps {
   size?: number | string;
@@ -34,33 +19,6 @@ export interface AnimationComponentDivProps<T = AnimationComponentProps> extends
   iconProps?: T;
 }
 
-export interface NativeToken {
-  name: string;
-  symbol: string;
-  decimals: number;
-}
-
-export interface Connector {
-  image: string;
-  type: ConnectorType;
-  name: string;
-}
-export type ConnectorListType = {
-  [id in ConnectorType]: Connector;
-};
-
-export type Chain = {
-  name: string;
-  nativeCurrency: NativeToken;
-  chainId: number;
-  image: string;
-  explorers: Array<string>;
-  urls: Array<string>;
-  isMainnet: boolean;
-};
-
-export type ChainList = StringListType<Chain>;
-
 export type AppReferenceItemType = {
   id: string;
   title: string;
@@ -69,7 +27,7 @@ export type AppReferenceItemType = {
   icon: SvgIconComponent | SvgComponent;
 };
 
-export type AppReferenceId = 'component' | 'chart' | 'encryption' | 'academy';
+export type AppReferenceId = 'component' | 'chart' | 'academy';
 
 export type AppReferenceType = {
   id: AppReferenceId;
@@ -159,13 +117,4 @@ export interface Car {
   make: string;
   model: string;
   price: number;
-}
-
-export enum FishStatusEnum {
-  HEALTHY = 0,
-  NORMAL = 1,
-  HUNGRY = 2,
-  WEAK = 3,
-  DEAD = 4,
-  GENERATING = 5,
 }

@@ -3,10 +3,9 @@
   "module": "index.ts",
   "type": "module",
   "scripts": {
-    "dev": "bun run index.ts"
-  },
-  "devDependencies": {
-    "@types/bun": "latest"
+    "dev": "node index.ts",
+    "mobx": "node mobx-store.ts",
+    "observable": "node observable.ts"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"

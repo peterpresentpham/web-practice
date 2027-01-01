@@ -34,7 +34,8 @@ export default function BubbleChart() {
         events={{ onOptionChange: onClick }}
       />
       {type == 'amChart' && <AmBubbleChart />}
-      {type == 'd3-venn' ? <D3Venn /> : <D3BubbleChart isPolygon={isPolygon} />}
+      {type == 'd3-venn' && <D3Venn />}
+      {(!type || type == 'd3') && <D3BubbleChart isPolygon={isPolygon} />}
     </>
   );
 }

@@ -1,7 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { SxProps, Theme } from '@mui/material';
 import { SystemStyleObject } from '@mui/system';
-import { HexType } from 'src/global';
 
 type SBase = {
   toString: () => string;
@@ -71,26 +69,6 @@ export function numberWithCommas(x: string, fractionDigits = 3) {
   return out;
 }
 
-export function decimalAdjust(type: 'ceil' | 'round' | 'floor', value: any, exp?: any): any {
-  if (typeof exp === 'undefined' || +exp === 0) return Math[type](value);
-  value = +value;
-  exp = +exp;
-  if (isNaN(value) || !(typeof exp === 'number' && exp % 1 === 0)) return NaN;
-  if (value < 0) return -decimalAdjust(type, -value, exp);
-  value = value.toString().split('e');
-  value = Math[type](+(value[0] + 'e' + (value[1] ? +value[1] - exp : -exp)));
-  value = value.toString().split('e');
-  return +(value[0] + 'e' + (value[1] ? +value[1] + exp : exp));
-}
-
-export function formatAddress(address: string, fractionDigits?: number) {
-  try {
-    return address.slice(0, fractionDigits ?? 3) + '...' + address.slice(-(fractionDigits ?? 3));
-  } catch {
-    return undefined;
-  }
-}
-
 export function hexToRgb(hex: string) {
   const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
   hex = hex.replace(shorthandRegex, (_, r, g, b) => r + r + g + g + b + b);
@@ -114,37 +92,6 @@ export function random(min: number, max: number) {
   const seed = Math.random();
   const range = max - min;
   return seed * range + min;
-}
-
-export function randomSubGroup(range: number, numberOfSelected: number) {
-  if (numberOfSelected < 0 || range < numberOfSelected) {
-    range = 10;
-    numberOfSelected = 1;
-  }
-  const _array = Array.from(Array(range).keys(), (key) => key + 1);
-  for (let i = range - 1; i >= 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [_array[i], _array[j]] = [_array[j], _array[i]];
-  }
-  return _array.slice(0, numberOfSelected);
-}
-
-export function convertBigIntsToNumber(_in: bigint[], _len: number, mode: HexType = 'normal') {
-  let result: bigint = BigInt('0');
-  let e2 = BigInt('1');
-  for (let i = 0; i < _len; i++) {
-    result += _in[i] * e2;
-    e2 = e2 + e2;
-  }
-  return mode == 'normal' ? result.toString(16) : `0x${result.toString(16)}`;
-}
-
-export function convertUint8ToString(_in: Uint8Array) {
-  return Buffer.from(_in).toString('hex');
-}
-
-export function convertStringToUint8(_in: string) {
-  return Uint8Array.from(Buffer.from(_in, 'hex'));
 }
 
 export function delay(ms: number) {

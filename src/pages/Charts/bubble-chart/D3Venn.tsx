@@ -2,7 +2,7 @@
 
 import * as d3 from 'd3';
 import { useEffect, useRef } from 'react';
-import * as venn from 'venn.js';
+import * as venn from '@upsetjs/venn.js';
 
 const sets = [
   {
